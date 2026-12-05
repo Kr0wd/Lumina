@@ -1,0 +1,16 @@
+"""Fixed hardware and timing constants for the LUMINA engine."""
+
+NUM_LEDS = 148
+FPS = 40
+WLED_HOST = "192.168.1.100"
+DDP_PORT = 4048
+
+GAMMA = 2.4
+TAU_ATTACK_S = 0.015
+TAU_DECAY_S = 0.250
+
+BASS_LEDS = (0, 73)
+TREBLE_LEDS = (74, 147)
+
+LED_MA_FULL = 55
+POWER_BUDGET_MA = 2300

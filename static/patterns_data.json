@@ -1,0 +1,2236 @@
+[
+  {
+    "id": 1,
+    "name": "Forward Dreaming",
+    "category": "Dreaming & Rainbow",
+    "direction": "forward",
+    "colors": [
+      "#FF1744",
+      "#FF9100",
+      "#FFEA00",
+      "#00E676",
+      "#00E5FF",
+      "#2979FF",
+      "#D500F9"
+    ]
+  },
+  {
+    "id": 2,
+    "name": "Backward Dreaming",
+    "category": "Dreaming & Rainbow",
+    "direction": "backward",
+    "colors": [
+      "#FF1744",
+      "#FF9100",
+      "#FFEA00",
+      "#00E676",
+      "#00E5FF",
+      "#2979FF",
+      "#D500F9"
+    ]
+  },
+  {
+    "id": 3,
+    "name": "Forward 7 Colors",
+    "category": "Dreaming & Rainbow",
+    "direction": "forward",
+    "colors": [
+      "#FF1744",
+      "#FF9100",
+      "#FFEA00",
+      "#00E676",
+      "#00E5FF",
+      "#2979FF",
+      "#D500F9"
+    ]
+  },
+  {
+    "id": 4,
+    "name": "Backward 7 Colors",
+    "category": "Dreaming & Rainbow",
+    "direction": "backward",
+    "colors": [
+      "#FF1744",
+      "#FF9100",
+      "#FFEA00",
+      "#00E676",
+      "#00E5FF",
+      "#2979FF",
+      "#D500F9"
+    ]
+  },
+  {
+    "id": 5,
+    "name": "Forward RD/GN/BU",
+    "category": "Multi-Color",
+    "direction": "forward",
+    "colors": [
+      "#FF1744",
+      "#00E676",
+      "#2979FF"
+    ]
+  },
+  {
+    "id": 6,
+    "name": "Backward RD/GN/BU",
+    "category": "Multi-Color",
+    "direction": "backward",
+    "colors": [
+      "#FF1744",
+      "#00E676",
+      "#2979FF"
+    ]
+  },
+  {
+    "id": 7,
+    "name": "Forward YE/CN/VT",
+    "category": "Multi-Color",
+    "direction": "forward",
+    "colors": [
+      "#FFEA00",
+      "#00E5FF",
+      "#D500F9"
+    ]
+  },
+  {
+    "id": 8,
+    "name": "Backward YE/CN/VT",
+    "category": "Multi-Color",
+    "direction": "backward",
+    "colors": [
+      "#FFEA00",
+      "#00E5FF",
+      "#D500F9"
+    ]
+  },
+  {
+    "id": 9,
+    "name": "Forward 6 Colors RD",
+    "category": "Multi-Color",
+    "direction": "forward",
+    "colors": [
+      "#FF1744"
+    ]
+  },
+  {
+    "id": 10,
+    "name": "Backward 6 Colors RD",
+    "category": "Multi-Color",
+    "direction": "backward",
+    "colors": [
+      "#FF1744"
+    ]
+  },
+  {
+    "id": 11,
+    "name": "Forward 6 Colors GN",
+    "category": "Multi-Color",
+    "direction": "forward",
+    "colors": [
+      "#00E676"
+    ]
+  },
+  {
+    "id": 12,
+    "name": "Backward 6 Colors GN",
+    "category": "Multi-Color",
+    "direction": "backward",
+    "colors": [
+      "#00E676"
+    ]
+  },
+  {
+    "id": 13,
+    "name": "Forward 6 Colors BU",
+    "category": "Multi-Color",
+    "direction": "forward",
+    "colors": [
+      "#2979FF"
+    ]
+  },
+  {
+    "id": 14,
+    "name": "Backward 6 Colors BU",
+    "category": "Multi-Color",
+    "direction": "backward",
+    "colors": [
+      "#2979FF"
+    ]
+  },
+  {
+    "id": 15,
+    "name": "Forward 6 Colors CN",
+    "category": "Multi-Color",
+    "direction": "forward",
+    "colors": [
+      "#00E5FF"
+    ]
+  },
+  {
+    "id": 16,
+    "name": "Backward 6 Colors CN",
+    "category": "Multi-Color",
+    "direction": "backward",
+    "colors": [
+      "#00E5FF"
+    ]
+  },
+  {
+    "id": 17,
+    "name": "Forward 6 Colors YE",
+    "category": "Multi-Color",
+    "direction": "forward",
+    "colors": [
+      "#FFEA00"
+    ]
+  },
+  {
+    "id": 18,
+    "name": "Backward 6 Colors YE",
+    "category": "Multi-Color",
+    "direction": "backward",
+    "colors": [
+      "#FFEA00"
+    ]
+  },
+  {
+    "id": 19,
+    "name": "Forward 6 Colors VT",
+    "category": "Multi-Color",
+    "direction": "forward",
+    "colors": [
+      "#D500F9"
+    ]
+  },
+  {
+    "id": 20,
+    "name": "Backward 6 Colors VT",
+    "category": "Multi-Color",
+    "direction": "backward",
+    "colors": [
+      "#D500F9"
+    ]
+  },
+  {
+    "id": 21,
+    "name": "Forward 6 Colors WH",
+    "category": "Multi-Color",
+    "direction": "forward",
+    "colors": [
+      "#FFFFFF"
+    ]
+  },
+  {
+    "id": 22,
+    "name": "Backward 6 Colors WH",
+    "category": "Multi-Color",
+    "direction": "backward",
+    "colors": [
+      "#FFFFFF"
+    ]
+  },
+  {
+    "id": 23,
+    "name": "Forward Trailing 7 Colors",
+    "category": "Trailing",
+    "direction": "forward",
+    "colors": [
+      "#FF1744",
+      "#FF9100",
+      "#FFEA00",
+      "#00E676",
+      "#00E5FF",
+      "#2979FF",
+      "#D500F9"
+    ]
+  },
+  {
+    "id": 24,
+    "name": "Backward Trailing 7 Colors",
+    "category": "Trailing",
+    "direction": "backward",
+    "colors": [
+      "#FF1744",
+      "#FF9100",
+      "#FFEA00",
+      "#00E676",
+      "#00E5FF",
+      "#2979FF",
+      "#D500F9"
+    ]
+  },
+  {
+    "id": 25,
+    "name": "Forward Trailing RD",
+    "category": "Trailing",
+    "direction": "forward",
+    "colors": [
+      "#FF1744"
+    ]
+  },
+  {
+    "id": 26,
+    "name": "Backward Trailing RD",
+    "category": "Trailing",
+    "direction": "backward",
+    "colors": [
+      "#FF1744"
+    ]
+  },
+  {
+    "id": 27,
+    "name": "Forward Trailing GN",
+    "category": "Trailing",
+    "direction": "forward",
+    "colors": [
+      "#00E676"
+    ]
+  },
+  {
+    "id": 28,
+    "name": "Backward Trailing GN",
+    "category": "Trailing",
+    "direction": "backward",
+    "colors": [
+      "#00E676"
+    ]
+  },
+  {
+    "id": 29,
+    "name": "Forward Trailing BU",
+    "category": "Trailing",
+    "direction": "forward",
+    "colors": [
+      "#2979FF"
+    ]
+  },
+  {
+    "id": 30,
+    "name": "Backward Trailing BU",
+    "category": "Trailing",
+    "direction": "backward",
+    "colors": [
+      "#2979FF"
+    ]
+  },
+  {
+    "id": 31,
+    "name": "Forward Trailing YE",
+    "category": "Trailing",
+    "direction": "forward",
+    "colors": [
+      "#FFEA00"
+    ]
+  },
+  {
+    "id": 32,
+    "name": "Backward Trailing YE",
+    "category": "Trailing",
+    "direction": "backward",
+    "colors": [
+      "#FFEA00"
+    ]
+  },
+  {
+    "id": 33,
+    "name": "Forward Trailing CN",
+    "category": "Trailing",
+    "direction": "forward",
+    "colors": [
+      "#00E5FF"
+    ]
+  },
+  {
+    "id": 34,
+    "name": "Backward Trailing CN",
+    "category": "Trailing",
+    "direction": "backward",
+    "colors": [
+      "#00E5FF"
+    ]
+  },
+  {
+    "id": 35,
+    "name": "Forward Trailing VT",
+    "category": "Trailing",
+    "direction": "forward",
+    "colors": [
+      "#D500F9"
+    ]
+  },
+  {
+    "id": 36,
+    "name": "Backward Trailing VT",
+    "category": "Trailing",
+    "direction": "backward",
+    "colors": [
+      "#D500F9"
+    ]
+  },
+  {
+    "id": 37,
+    "name": "Forward Trailing WH",
+    "category": "Trailing",
+    "direction": "forward",
+    "colors": [
+      "#FFFFFF"
+    ]
+  },
+  {
+    "id": 38,
+    "name": "Backward Trailing WH",
+    "category": "Trailing",
+    "direction": "backward",
+    "colors": [
+      "#FFFFFF"
+    ]
+  },
+  {
+    "id": 39,
+    "name": "Forward Streaming 7 Colors",
+    "category": "Streaming",
+    "direction": "forward",
+    "colors": [
+      "#FF1744",
+      "#FF9100",
+      "#FFEA00",
+      "#00E676",
+      "#00E5FF",
+      "#2979FF",
+      "#D500F9"
+    ]
+  },
+  {
+    "id": 40,
+    "name": "Backward Streaming 7 Colors",
+    "category": "Streaming",
+    "direction": "backward",
+    "colors": [
+      "#FF1744",
+      "#FF9100",
+      "#FFEA00",
+      "#00E676",
+      "#00E5FF",
+      "#2979FF",
+      "#D500F9"
+    ]
+  },
+  {
+    "id": 41,
+    "name": "Forward Streaming RD/GN/BU",
+    "category": "Streaming",
+    "direction": "forward",
+    "colors": [
+      "#FF1744",
+      "#00E676",
+      "#2979FF"
+    ]
+  },
+  {
+    "id": 42,
+    "name": "Backward Streaming RD/GN/BU",
+    "category": "Streaming",
+    "direction": "backward",
+    "colors": [
+      "#FF1744",
+      "#00E676",
+      "#2979FF"
+    ]
+  },
+  {
+    "id": 43,
+    "name": "Forward Streaming YE/CN/VT",
+    "category": "Streaming",
+    "direction": "forward",
+    "colors": [
+      "#FFEA00",
+      "#00E5FF",
+      "#D500F9"
+    ]
+  },
+  {
+    "id": 44,
+    "name": "Backward Streaming YE/CN/VT",
+    "category": "Streaming",
+    "direction": "backward",
+    "colors": [
+      "#FFEA00",
+      "#00E5FF",
+      "#D500F9"
+    ]
+  },
+  {
+    "id": 45,
+    "name": "Forward Streaming RD/GN",
+    "category": "Streaming",
+    "direction": "forward",
+    "colors": [
+      "#FF1744",
+      "#00E676"
+    ]
+  },
+  {
+    "id": 46,
+    "name": "Backward Streaming RD/GN",
+    "category": "Streaming",
+    "direction": "backward",
+    "colors": [
+      "#FF1744",
+      "#00E676"
+    ]
+  },
+  {
+    "id": 47,
+    "name": "Forward Streaming GN/BU",
+    "category": "Streaming",
+    "direction": "forward",
+    "colors": [
+      "#00E676",
+      "#2979FF"
+    ]
+  },
+  {
+    "id": 48,
+    "name": "Backward Streaming GN/BU",
+    "category": "Streaming",
+    "direction": "backward",
+    "colors": [
+      "#00E676",
+      "#2979FF"
+    ]
+  },
+  {
+    "id": 49,
+    "name": "Forward Streaming YE/BU",
+    "category": "Streaming",
+    "direction": "forward",
+    "colors": [
+      "#FFEA00",
+      "#2979FF"
+    ]
+  },
+  {
+    "id": 50,
+    "name": "Backward Streaming YE/BU",
+    "category": "Streaming",
+    "direction": "backward",
+    "colors": [
+      "#FFEA00",
+      "#2979FF"
+    ]
+  },
+  {
+    "id": 51,
+    "name": "Forward Streaming YE/CN",
+    "category": "Streaming",
+    "direction": "forward",
+    "colors": [
+      "#FFEA00",
+      "#00E5FF"
+    ]
+  },
+  {
+    "id": 52,
+    "name": "Backward Streaming YE/CN",
+    "category": "Streaming",
+    "direction": "backward",
+    "colors": [
+      "#FFEA00",
+      "#00E5FF"
+    ]
+  },
+  {
+    "id": 53,
+    "name": "Forward Streaming CN/VT",
+    "category": "Streaming",
+    "direction": "forward",
+    "colors": [
+      "#00E5FF",
+      "#D500F9"
+    ]
+  },
+  {
+    "id": 54,
+    "name": "Backward Streaming CN/VT",
+    "category": "Streaming",
+    "direction": "backward",
+    "colors": [
+      "#00E5FF",
+      "#D500F9"
+    ]
+  },
+  {
+    "id": 55,
+    "name": "Forward Streaming BK/WH",
+    "category": "Streaming",
+    "direction": "forward",
+    "colors": [
+      "#202020",
+      "#FFFFFF"
+    ]
+  },
+  {
+    "id": 56,
+    "name": "Backward Streaming BK/WH",
+    "category": "Streaming",
+    "direction": "backward",
+    "colors": [
+      "#202020",
+      "#FFFFFF"
+    ]
+  },
+  {
+    "id": 57,
+    "name": "Open Curtain 7 Colors",
+    "category": "Curtains & Splits",
+    "direction": "split",
+    "colors": [
+      "#FF1744",
+      "#FF9100",
+      "#FFEA00",
+      "#00E676",
+      "#00E5FF",
+      "#2979FF",
+      "#D500F9"
+    ]
+  },
+  {
+    "id": 58,
+    "name": "Close Curtain 7 Colors",
+    "category": "Curtains & Splits",
+    "direction": "split",
+    "colors": [
+      "#FF1744",
+      "#FF9100",
+      "#FFEA00",
+      "#00E676",
+      "#00E5FF",
+      "#2979FF",
+      "#D500F9"
+    ]
+  },
+  {
+    "id": 59,
+    "name": "Open Curtain RD/GN/BU",
+    "category": "Curtains & Splits",
+    "direction": "split",
+    "colors": [
+      "#FF1744",
+      "#00E676",
+      "#2979FF"
+    ]
+  },
+  {
+    "id": 60,
+    "name": "Close Curtain RD/GN/BU",
+    "category": "Curtains & Splits",
+    "direction": "split",
+    "colors": [
+      "#FF1744",
+      "#00E676",
+      "#2979FF"
+    ]
+  },
+  {
+    "id": 61,
+    "name": "Open Curtain YE/CN/VT",
+    "category": "Curtains & Splits",
+    "direction": "split",
+    "colors": [
+      "#FFEA00",
+      "#00E5FF",
+      "#D500F9"
+    ]
+  },
+  {
+    "id": 62,
+    "name": "Close Curtain YE/CN/VT",
+    "category": "Curtains & Splits",
+    "direction": "split",
+    "colors": [
+      "#FFEA00",
+      "#00E5FF",
+      "#D500F9"
+    ]
+  },
+  {
+    "id": 63,
+    "name": "Forward Follow Spot 7 Colors",
+    "category": "Follow Spot & Flutter",
+    "direction": "forward",
+    "colors": [
+      "#FF1744",
+      "#FF9100",
+      "#FFEA00",
+      "#00E676",
+      "#00E5FF",
+      "#2979FF",
+      "#D500F9"
+    ]
+  },
+  {
+    "id": 64,
+    "name": "Backward Follow Spot 7 Colors",
+    "category": "Follow Spot & Flutter",
+    "direction": "backward",
+    "colors": [
+      "#FF1744",
+      "#FF9100",
+      "#FFEA00",
+      "#00E676",
+      "#00E5FF",
+      "#2979FF",
+      "#D500F9"
+    ]
+  },
+  {
+    "id": 65,
+    "name": "Forward Follow Spot RD/GN/BU",
+    "category": "Follow Spot & Flutter",
+    "direction": "forward",
+    "colors": [
+      "#FF1744",
+      "#00E676",
+      "#2979FF"
+    ]
+  },
+  {
+    "id": 66,
+    "name": "Backward Follow Spot RD/GN/BU",
+    "category": "Follow Spot & Flutter",
+    "direction": "backward",
+    "colors": [
+      "#FF1744",
+      "#00E676",
+      "#2979FF"
+    ]
+  },
+  {
+    "id": 67,
+    "name": "Forward Follow Spot YE/CN/VT",
+    "category": "Follow Spot & Flutter",
+    "direction": "forward",
+    "colors": [
+      "#FFEA00",
+      "#00E5FF",
+      "#D500F9"
+    ]
+  },
+  {
+    "id": 68,
+    "name": "Backward Follow Spot YE/CN/VT",
+    "category": "Follow Spot & Flutter",
+    "direction": "backward",
+    "colors": [
+      "#FFEA00",
+      "#00E5FF",
+      "#D500F9"
+    ]
+  },
+  {
+    "id": 69,
+    "name": "Forward Flutter 7 Colors",
+    "category": "Follow Spot & Flutter",
+    "direction": "forward",
+    "colors": [
+      "#FF1744",
+      "#FF9100",
+      "#FFEA00",
+      "#00E676",
+      "#00E5FF",
+      "#2979FF",
+      "#D500F9"
+    ]
+  },
+  {
+    "id": 70,
+    "name": "Backward Flutter 7 Colors",
+    "category": "Follow Spot & Flutter",
+    "direction": "backward",
+    "colors": [
+      "#FF1744",
+      "#FF9100",
+      "#FFEA00",
+      "#00E676",
+      "#00E5FF",
+      "#2979FF",
+      "#D500F9"
+    ]
+  },
+  {
+    "id": 71,
+    "name": "Forward Flutter RD/GN/BU",
+    "category": "Follow Spot & Flutter",
+    "direction": "forward",
+    "colors": [
+      "#FF1744",
+      "#00E676",
+      "#2979FF"
+    ]
+  },
+  {
+    "id": 72,
+    "name": "Backward Flutter RD/GN/BU",
+    "category": "Follow Spot & Flutter",
+    "direction": "backward",
+    "colors": [
+      "#FF1744",
+      "#00E676",
+      "#2979FF"
+    ]
+  },
+  {
+    "id": 73,
+    "name": "Forward Flutter BU/YE/CN",
+    "category": "Follow Spot & Flutter",
+    "direction": "forward",
+    "colors": [
+      "#2979FF",
+      "#FFEA00",
+      "#00E5FF"
+    ]
+  },
+  {
+    "id": 74,
+    "name": "Backward Flutter BU/YE/CN",
+    "category": "Follow Spot & Flutter",
+    "direction": "backward",
+    "colors": [
+      "#2979FF",
+      "#FFEA00",
+      "#00E5FF"
+    ]
+  },
+  {
+    "id": 75,
+    "name": "Forward Flutter CN/VT/WH",
+    "category": "Follow Spot & Flutter",
+    "direction": "forward",
+    "colors": [
+      "#00E5FF",
+      "#D500F9",
+      "#FFFFFF"
+    ]
+  },
+  {
+    "id": 76,
+    "name": "Backward Flutter CN/VT/WH",
+    "category": "Follow Spot & Flutter",
+    "direction": "backward",
+    "colors": [
+      "#00E5FF",
+      "#D500F9",
+      "#FFFFFF"
+    ]
+  },
+  {
+    "id": 77,
+    "name": "Hop 7 Colors",
+    "category": "Strobe, Hop & Gradual",
+    "direction": "pulse",
+    "colors": [
+      "#FF1744",
+      "#FF9100",
+      "#FFEA00",
+      "#00E676",
+      "#00E5FF",
+      "#2979FF",
+      "#D500F9"
+    ]
+  },
+  {
+    "id": 78,
+    "name": "Hop RD/GN/BU",
+    "category": "Strobe, Hop & Gradual",
+    "direction": "pulse",
+    "colors": [
+      "#FF1744",
+      "#00E676",
+      "#2979FF"
+    ]
+  },
+  {
+    "id": 79,
+    "name": "Hop YE/CN/VT",
+    "category": "Strobe, Hop & Gradual",
+    "direction": "pulse",
+    "colors": [
+      "#FFEA00",
+      "#00E5FF",
+      "#D500F9"
+    ]
+  },
+  {
+    "id": 80,
+    "name": "Strobe White",
+    "category": "Strobe, Hop & Gradual",
+    "direction": "pulse",
+    "colors": [
+      "#FFFFFF"
+    ]
+  },
+  {
+    "id": 81,
+    "name": "Forward Horse Race 7 Colors",
+    "category": "Horse Race",
+    "direction": "forward",
+    "colors": [
+      "#FF1744",
+      "#FF9100",
+      "#FFEA00",
+      "#00E676",
+      "#00E5FF",
+      "#2979FF",
+      "#D500F9"
+    ]
+  },
+  {
+    "id": 82,
+    "name": "Backward Horse Race 7 Colors",
+    "category": "Horse Race",
+    "direction": "backward",
+    "colors": [
+      "#FF1744",
+      "#FF9100",
+      "#FFEA00",
+      "#00E676",
+      "#00E5FF",
+      "#2979FF",
+      "#D500F9"
+    ]
+  },
+  {
+    "id": 83,
+    "name": "Forward Horse Race RD/GN/BU",
+    "category": "Horse Race",
+    "direction": "forward",
+    "colors": [
+      "#FF1744",
+      "#00E676",
+      "#2979FF"
+    ]
+  },
+  {
+    "id": 84,
+    "name": "Backward Horse Race RD/GN/BU",
+    "category": "Horse Race",
+    "direction": "backward",
+    "colors": [
+      "#FF1744",
+      "#00E676",
+      "#2979FF"
+    ]
+  },
+  {
+    "id": 85,
+    "name": "Forward Horse Race YE/CN/VT",
+    "category": "Horse Race",
+    "direction": "forward",
+    "colors": [
+      "#FFEA00",
+      "#00E5FF",
+      "#D500F9"
+    ]
+  },
+  {
+    "id": 86,
+    "name": "Backward Horse Race YE/CN/VT",
+    "category": "Horse Race",
+    "direction": "backward",
+    "colors": [
+      "#FFEA00",
+      "#00E5FF",
+      "#D500F9"
+    ]
+  },
+  {
+    "id": 87,
+    "name": "Forward Horse Race YE",
+    "category": "Horse Race",
+    "direction": "forward",
+    "colors": [
+      "#FFEA00"
+    ]
+  },
+  {
+    "id": 88,
+    "name": "Backward Horse Race YE",
+    "category": "Horse Race",
+    "direction": "backward",
+    "colors": [
+      "#FFEA00"
+    ]
+  },
+  {
+    "id": 89,
+    "name": "Forward Horse Race CN",
+    "category": "Horse Race",
+    "direction": "forward",
+    "colors": [
+      "#00E5FF"
+    ]
+  },
+  {
+    "id": 90,
+    "name": "Backward Horse Race CN",
+    "category": "Horse Race",
+    "direction": "backward",
+    "colors": [
+      "#00E5FF"
+    ]
+  },
+  {
+    "id": 91,
+    "name": "Forward Horse Race VT",
+    "category": "Horse Race",
+    "direction": "forward",
+    "colors": [
+      "#D500F9"
+    ]
+  },
+  {
+    "id": 92,
+    "name": "Backward Horse Race VT",
+    "category": "Horse Race",
+    "direction": "backward",
+    "colors": [
+      "#D500F9"
+    ]
+  },
+  {
+    "id": 93,
+    "name": "Forward Horse Race WH",
+    "category": "Horse Race",
+    "direction": "forward",
+    "colors": [
+      "#FFFFFF"
+    ]
+  },
+  {
+    "id": 94,
+    "name": "Backward Horse Race WH",
+    "category": "Horse Race",
+    "direction": "backward",
+    "colors": [
+      "#FFFFFF"
+    ]
+  },
+  {
+    "id": 95,
+    "name": "Forward Run 7 Colors",
+    "category": "Color Runs & Chases",
+    "direction": "forward",
+    "colors": [
+      "#FF1744",
+      "#FF9100",
+      "#FFEA00",
+      "#00E676",
+      "#00E5FF",
+      "#2979FF",
+      "#D500F9"
+    ]
+  },
+  {
+    "id": 96,
+    "name": "Backward Run 7 Colors",
+    "category": "Color Runs & Chases",
+    "direction": "backward",
+    "colors": [
+      "#FF1744",
+      "#FF9100",
+      "#FFEA00",
+      "#00E676",
+      "#00E5FF",
+      "#2979FF",
+      "#D500F9"
+    ]
+  },
+  {
+    "id": 97,
+    "name": "Forward Run RD",
+    "category": "Color Runs & Chases",
+    "direction": "forward",
+    "colors": [
+      "#FF1744"
+    ]
+  },
+  {
+    "id": 98,
+    "name": "Backward Run RD",
+    "category": "Color Runs & Chases",
+    "direction": "backward",
+    "colors": [
+      "#FF1744"
+    ]
+  },
+  {
+    "id": 99,
+    "name": "Forward Run GN",
+    "category": "Color Runs & Chases",
+    "direction": "forward",
+    "colors": [
+      "#00E676"
+    ]
+  },
+  {
+    "id": 100,
+    "name": "Backward Run GN",
+    "category": "Color Runs & Chases",
+    "direction": "backward",
+    "colors": [
+      "#00E676"
+    ]
+  },
+  {
+    "id": 101,
+    "name": "Forward Run BU",
+    "category": "Color Runs & Chases",
+    "direction": "forward",
+    "colors": [
+      "#2979FF"
+    ]
+  },
+  {
+    "id": 102,
+    "name": "Backward Run BU",
+    "category": "Color Runs & Chases",
+    "direction": "backward",
+    "colors": [
+      "#2979FF"
+    ]
+  },
+  {
+    "id": 103,
+    "name": "Forward Run YE",
+    "category": "Color Runs & Chases",
+    "direction": "forward",
+    "colors": [
+      "#FFEA00"
+    ]
+  },
+  {
+    "id": 104,
+    "name": "Backward Run YE",
+    "category": "Color Runs & Chases",
+    "direction": "backward",
+    "colors": [
+      "#FFEA00"
+    ]
+  },
+  {
+    "id": 105,
+    "name": "Forward Run CN",
+    "category": "Color Runs & Chases",
+    "direction": "forward",
+    "colors": [
+      "#00E5FF"
+    ]
+  },
+  {
+    "id": 106,
+    "name": "Backward Run CN",
+    "category": "Color Runs & Chases",
+    "direction": "backward",
+    "colors": [
+      "#00E5FF"
+    ]
+  },
+  {
+    "id": 107,
+    "name": "Forward Run VT",
+    "category": "Color Runs & Chases",
+    "direction": "forward",
+    "colors": [
+      "#D500F9"
+    ]
+  },
+  {
+    "id": 108,
+    "name": "Backward Run VT",
+    "category": "Color Runs & Chases",
+    "direction": "backward",
+    "colors": [
+      "#D500F9"
+    ]
+  },
+  {
+    "id": 109,
+    "name": "Forward Run WH",
+    "category": "Color Runs & Chases",
+    "direction": "forward",
+    "colors": [
+      "#FFFFFF"
+    ]
+  },
+  {
+    "id": 110,
+    "name": "Backward Run WH",
+    "category": "Color Runs & Chases",
+    "direction": "backward",
+    "colors": [
+      "#FFFFFF"
+    ]
+  },
+  {
+    "id": 111,
+    "name": "Forward Run RD/GN",
+    "category": "Color Runs & Chases",
+    "direction": "forward",
+    "colors": [
+      "#FF1744",
+      "#00E676"
+    ]
+  },
+  {
+    "id": 112,
+    "name": "Backward Run RD/GN",
+    "category": "Color Runs & Chases",
+    "direction": "backward",
+    "colors": [
+      "#FF1744",
+      "#00E676"
+    ]
+  },
+  {
+    "id": 113,
+    "name": "Forward Run GN/BU",
+    "category": "Color Runs & Chases",
+    "direction": "forward",
+    "colors": [
+      "#00E676",
+      "#2979FF"
+    ]
+  },
+  {
+    "id": 114,
+    "name": "Backward Run GN/BU",
+    "category": "Color Runs & Chases",
+    "direction": "backward",
+    "colors": [
+      "#00E676",
+      "#2979FF"
+    ]
+  },
+  {
+    "id": 115,
+    "name": "Forward Run BU/YE",
+    "category": "Color Runs & Chases",
+    "direction": "forward",
+    "colors": [
+      "#2979FF",
+      "#FFEA00"
+    ]
+  },
+  {
+    "id": 116,
+    "name": "Backward Run BU/YE",
+    "category": "Color Runs & Chases",
+    "direction": "backward",
+    "colors": [
+      "#2979FF",
+      "#FFEA00"
+    ]
+  },
+  {
+    "id": 117,
+    "name": "Forward Run YE/CN",
+    "category": "Color Runs & Chases",
+    "direction": "forward",
+    "colors": [
+      "#FFEA00",
+      "#00E5FF"
+    ]
+  },
+  {
+    "id": 118,
+    "name": "Backward Run YE/CN",
+    "category": "Color Runs & Chases",
+    "direction": "backward",
+    "colors": [
+      "#FFEA00",
+      "#00E5FF"
+    ]
+  },
+  {
+    "id": 119,
+    "name": "Forward Run CN/VT",
+    "category": "Color Runs & Chases",
+    "direction": "forward",
+    "colors": [
+      "#00E5FF",
+      "#D500F9"
+    ]
+  },
+  {
+    "id": 120,
+    "name": "Backward Run CN/VT",
+    "category": "Color Runs & Chases",
+    "direction": "backward",
+    "colors": [
+      "#00E5FF",
+      "#D500F9"
+    ]
+  },
+  {
+    "id": 121,
+    "name": "Forward Run VT/WH",
+    "category": "Color Runs & Chases",
+    "direction": "forward",
+    "colors": [
+      "#D500F9",
+      "#FFFFFF"
+    ]
+  },
+  {
+    "id": 122,
+    "name": "Backward Run VT/WH",
+    "category": "Color Runs & Chases",
+    "direction": "backward",
+    "colors": [
+      "#D500F9",
+      "#FFFFFF"
+    ]
+  },
+  {
+    "id": 123,
+    "name": "Forward Flow 7 Colors",
+    "category": "Liquid Flows & Waves",
+    "direction": "forward",
+    "colors": [
+      "#FF1744",
+      "#FF9100",
+      "#FFEA00",
+      "#00E676",
+      "#00E5FF",
+      "#2979FF",
+      "#D500F9"
+    ]
+  },
+  {
+    "id": 124,
+    "name": "Backward Flow 7 Colors",
+    "category": "Liquid Flows & Waves",
+    "direction": "backward",
+    "colors": [
+      "#FF1744",
+      "#FF9100",
+      "#FFEA00",
+      "#00E676",
+      "#00E5FF",
+      "#2979FF",
+      "#D500F9"
+    ]
+  },
+  {
+    "id": 125,
+    "name": "Forward Flow RD/GN/RD",
+    "category": "Liquid Flows & Waves",
+    "direction": "forward",
+    "colors": [
+      "#FF1744",
+      "#00E676"
+    ]
+  },
+  {
+    "id": 126,
+    "name": "Backward Flow RD/GN/RD",
+    "category": "Liquid Flows & Waves",
+    "direction": "backward",
+    "colors": [
+      "#FF1744",
+      "#00E676"
+    ]
+  },
+  {
+    "id": 127,
+    "name": "Forward Flow BU/GN/BU",
+    "category": "Liquid Flows & Waves",
+    "direction": "forward",
+    "colors": [
+      "#2979FF",
+      "#00E676"
+    ]
+  },
+  {
+    "id": 128,
+    "name": "Backward Flow BU/GN/BU",
+    "category": "Liquid Flows & Waves",
+    "direction": "backward",
+    "colors": [
+      "#2979FF",
+      "#00E676"
+    ]
+  },
+  {
+    "id": 129,
+    "name": "Forward Flow YE/GN/YE",
+    "category": "Liquid Flows & Waves",
+    "direction": "forward",
+    "colors": [
+      "#FFEA00",
+      "#00E676"
+    ]
+  },
+  {
+    "id": 130,
+    "name": "Backward Flow YE/GN/YE",
+    "category": "Liquid Flows & Waves",
+    "direction": "backward",
+    "colors": [
+      "#FFEA00",
+      "#00E676"
+    ]
+  },
+  {
+    "id": 131,
+    "name": "Forward Flow YE/CN/YE",
+    "category": "Liquid Flows & Waves",
+    "direction": "forward",
+    "colors": [
+      "#FFEA00",
+      "#00E5FF"
+    ]
+  },
+  {
+    "id": 132,
+    "name": "Backward Flow YE/CN/YE",
+    "category": "Liquid Flows & Waves",
+    "direction": "backward",
+    "colors": [
+      "#FFEA00",
+      "#00E5FF"
+    ]
+  },
+  {
+    "id": 133,
+    "name": "Forward Flow VT/CN/VT",
+    "category": "Liquid Flows & Waves",
+    "direction": "forward",
+    "colors": [
+      "#D500F9",
+      "#00E5FF"
+    ]
+  },
+  {
+    "id": 134,
+    "name": "Backward Flow VT/CN/VT",
+    "category": "Liquid Flows & Waves",
+    "direction": "backward",
+    "colors": [
+      "#D500F9",
+      "#00E5FF"
+    ]
+  },
+  {
+    "id": 135,
+    "name": "Forward Flow WH/VT/WH",
+    "category": "Liquid Flows & Waves",
+    "direction": "forward",
+    "colors": [
+      "#FFFFFF",
+      "#D500F9"
+    ]
+  },
+  {
+    "id": 136,
+    "name": "Backward Flow WH/VT/WH",
+    "category": "Liquid Flows & Waves",
+    "direction": "backward",
+    "colors": [
+      "#FFFFFF",
+      "#D500F9"
+    ]
+  },
+  {
+    "id": 137,
+    "name": "Forward Run 7 Colors ON WH",
+    "category": "Color Runs & Chases",
+    "direction": "forward",
+    "colors": [
+      "#FFFFFF",
+      "#FF1744",
+      "#FF9100",
+      "#FFEA00",
+      "#00E676",
+      "#00E5FF",
+      "#2979FF",
+      "#D500F9"
+    ]
+  },
+  {
+    "id": 138,
+    "name": "Backward Run 7 Colors ON WH",
+    "category": "Color Runs & Chases",
+    "direction": "backward",
+    "colors": [
+      "#FFFFFF",
+      "#FF1744",
+      "#FF9100",
+      "#FFEA00",
+      "#00E676",
+      "#00E5FF",
+      "#2979FF",
+      "#D500F9"
+    ]
+  },
+  {
+    "id": 139,
+    "name": "Forward Run RD ON WH",
+    "category": "Color Runs & Chases",
+    "direction": "forward",
+    "colors": [
+      "#FFFFFF",
+      "#FF1744"
+    ]
+  },
+  {
+    "id": 140,
+    "name": "Backward Run RD ON WH",
+    "category": "Color Runs & Chases",
+    "direction": "backward",
+    "colors": [
+      "#FFFFFF",
+      "#FF1744"
+    ]
+  },
+  {
+    "id": 141,
+    "name": "Forward Run GN ON WH",
+    "category": "Color Runs & Chases",
+    "direction": "forward",
+    "colors": [
+      "#FFFFFF",
+      "#00E676"
+    ]
+  },
+  {
+    "id": 142,
+    "name": "Backward Run GN ON WH",
+    "category": "Color Runs & Chases",
+    "direction": "backward",
+    "colors": [
+      "#FFFFFF",
+      "#00E676"
+    ]
+  },
+  {
+    "id": 143,
+    "name": "Forward Run BU ON WH",
+    "category": "Color Runs & Chases",
+    "direction": "forward",
+    "colors": [
+      "#FFFFFF",
+      "#2979FF"
+    ]
+  },
+  {
+    "id": 144,
+    "name": "Backward Run BU ON WH",
+    "category": "Color Runs & Chases",
+    "direction": "backward",
+    "colors": [
+      "#FFFFFF",
+      "#2979FF"
+    ]
+  },
+  {
+    "id": 145,
+    "name": "Forward Run YE ON GN",
+    "category": "Color Runs & Chases",
+    "direction": "forward",
+    "colors": [
+      "#00E676",
+      "#FFEA00"
+    ]
+  },
+  {
+    "id": 146,
+    "name": "Backward Run YE ON GN",
+    "category": "Color Runs & Chases",
+    "direction": "backward",
+    "colors": [
+      "#00E676",
+      "#FFEA00"
+    ]
+  },
+  {
+    "id": 147,
+    "name": "Forward Run CN ON RD",
+    "category": "Color Runs & Chases",
+    "direction": "forward",
+    "colors": [
+      "#FF1744",
+      "#00E5FF"
+    ]
+  },
+  {
+    "id": 148,
+    "name": "Backward Run CN ON RD",
+    "category": "Color Runs & Chases",
+    "direction": "backward",
+    "colors": [
+      "#FF1744",
+      "#00E5FF"
+    ]
+  },
+  {
+    "id": 149,
+    "name": "Forward Run VT ON BU",
+    "category": "Color Runs & Chases",
+    "direction": "forward",
+    "colors": [
+      "#2979FF",
+      "#D500F9"
+    ]
+  },
+  {
+    "id": 150,
+    "name": "Backward Run VT ON BU",
+    "category": "Color Runs & Chases",
+    "direction": "backward",
+    "colors": [
+      "#2979FF",
+      "#D500F9"
+    ]
+  },
+  {
+    "id": 151,
+    "name": "Forward Run YE ON WH",
+    "category": "Color Runs & Chases",
+    "direction": "forward",
+    "colors": [
+      "#FFFFFF",
+      "#FFEA00"
+    ]
+  },
+  {
+    "id": 152,
+    "name": "Backward Run YE ON WH",
+    "category": "Color Runs & Chases",
+    "direction": "backward",
+    "colors": [
+      "#FFFFFF",
+      "#FFEA00"
+    ]
+  },
+  {
+    "id": 153,
+    "name": "Close Curtain 7 COLOR",
+    "category": "Curtains & Splits",
+    "direction": "split",
+    "colors": [
+      "#FF1744",
+      "#FF9100",
+      "#FFEA00",
+      "#00E676",
+      "#00E5FF",
+      "#2979FF",
+      "#D500F9"
+    ]
+  },
+  {
+    "id": 154,
+    "name": "Open Curtain 7 COLOR",
+    "category": "Curtains & Splits",
+    "direction": "split",
+    "colors": [
+      "#FF1744",
+      "#FF9100",
+      "#FFEA00",
+      "#00E676",
+      "#00E5FF",
+      "#2979FF",
+      "#D500F9"
+    ]
+  },
+  {
+    "id": 155,
+    "name": "Close Curtain RD",
+    "category": "Curtains & Splits",
+    "direction": "split",
+    "colors": [
+      "#FF1744"
+    ]
+  },
+  {
+    "id": 156,
+    "name": "Open Curtain RD",
+    "category": "Curtains & Splits",
+    "direction": "split",
+    "colors": [
+      "#FF1744"
+    ]
+  },
+  {
+    "id": 157,
+    "name": "Close Curtain GN",
+    "category": "Curtains & Splits",
+    "direction": "split",
+    "colors": [
+      "#00E676"
+    ]
+  },
+  {
+    "id": 158,
+    "name": "Open Curtain GN",
+    "category": "Curtains & Splits",
+    "direction": "split",
+    "colors": [
+      "#00E676"
+    ]
+  },
+  {
+    "id": 159,
+    "name": "Close Curtain BU",
+    "category": "Curtains & Splits",
+    "direction": "split",
+    "colors": [
+      "#2979FF"
+    ]
+  },
+  {
+    "id": 160,
+    "name": "Open Curtain BU",
+    "category": "Curtains & Splits",
+    "direction": "split",
+    "colors": [
+      "#2979FF"
+    ]
+  },
+  {
+    "id": 161,
+    "name": "Close Curtain YE",
+    "category": "Curtains & Splits",
+    "direction": "split",
+    "colors": [
+      "#FFEA00"
+    ]
+  },
+  {
+    "id": 162,
+    "name": "Open Curtain YE",
+    "category": "Curtains & Splits",
+    "direction": "split",
+    "colors": [
+      "#FFEA00"
+    ]
+  },
+  {
+    "id": 163,
+    "name": "Close Curtain CN",
+    "category": "Curtains & Splits",
+    "direction": "split",
+    "colors": [
+      "#00E5FF"
+    ]
+  },
+  {
+    "id": 164,
+    "name": "Open Curtain CN",
+    "category": "Curtains & Splits",
+    "direction": "split",
+    "colors": [
+      "#00E5FF"
+    ]
+  },
+  {
+    "id": 165,
+    "name": "Close Curtain VT",
+    "category": "Curtains & Splits",
+    "direction": "split",
+    "colors": [
+      "#D500F9"
+    ]
+  },
+  {
+    "id": 166,
+    "name": "Open Curtain VT",
+    "category": "Curtains & Splits",
+    "direction": "split",
+    "colors": [
+      "#D500F9"
+    ]
+  },
+  {
+    "id": 167,
+    "name": "Close Curtain WH",
+    "category": "Curtains & Splits",
+    "direction": "split",
+    "colors": [
+      "#FFFFFF"
+    ]
+  },
+  {
+    "id": 168,
+    "name": "Open Curtain WH",
+    "category": "Curtains & Splits",
+    "direction": "split",
+    "colors": [
+      "#FFFFFF"
+    ]
+  },
+  {
+    "id": 169,
+    "name": "Close Curtain 7 Colors ON YE",
+    "category": "Curtains & Splits",
+    "direction": "split",
+    "colors": [
+      "#FFEA00",
+      "#FF1744",
+      "#FF9100",
+      "#00E676",
+      "#00E5FF",
+      "#2979FF",
+      "#D500F9"
+    ]
+  },
+  {
+    "id": 170,
+    "name": "Open Curtain 7 Colors ON YE",
+    "category": "Curtains & Splits",
+    "direction": "split",
+    "colors": [
+      "#FFEA00",
+      "#FF1744",
+      "#FF9100",
+      "#00E676",
+      "#00E5FF",
+      "#2979FF",
+      "#D500F9"
+    ]
+  },
+  {
+    "id": 171,
+    "name": "Close Curtain RD/GN/BU ON CN",
+    "category": "Curtains & Splits",
+    "direction": "split",
+    "colors": [
+      "#00E5FF",
+      "#FF1744",
+      "#00E676",
+      "#2979FF"
+    ]
+  },
+  {
+    "id": 172,
+    "name": "Open Curtain RD/GN/BU ON CN",
+    "category": "Curtains & Splits",
+    "direction": "split",
+    "colors": [
+      "#00E5FF",
+      "#FF1744",
+      "#00E676",
+      "#2979FF"
+    ]
+  },
+  {
+    "id": 173,
+    "name": "Close Curtain YE/CN/VT ON VT",
+    "category": "Curtains & Splits",
+    "direction": "split",
+    "colors": [
+      "#D500F9",
+      "#FFEA00",
+      "#00E5FF"
+    ]
+  },
+  {
+    "id": 174,
+    "name": "Open Curtain YE/CN/VT ON VT",
+    "category": "Curtains & Splits",
+    "direction": "split",
+    "colors": [
+      "#D500F9",
+      "#FFEA00",
+      "#00E5FF"
+    ]
+  },
+  {
+    "id": 175,
+    "name": "Forward Flow RD/GN/BU/YE",
+    "category": "Liquid Flows & Waves",
+    "direction": "forward",
+    "colors": [
+      "#FF1744",
+      "#00E676",
+      "#2979FF",
+      "#FFEA00"
+    ]
+  },
+  {
+    "id": 176,
+    "name": "Backward Flow RD/GN/BU/YE",
+    "category": "Liquid Flows & Waves",
+    "direction": "backward",
+    "colors": [
+      "#FF1744",
+      "#00E676",
+      "#2979FF",
+      "#FFEA00"
+    ]
+  },
+  {
+    "id": 177,
+    "name": "Forward Flow GN/BU/YE/CN",
+    "category": "Liquid Flows & Waves",
+    "direction": "forward",
+    "colors": [
+      "#00E676",
+      "#2979FF",
+      "#FFEA00",
+      "#00E5FF"
+    ]
+  },
+  {
+    "id": 178,
+    "name": "Backward Flow GN/BU/YE/CN",
+    "category": "Liquid Flows & Waves",
+    "direction": "backward",
+    "colors": [
+      "#00E676",
+      "#2979FF",
+      "#FFEA00",
+      "#00E5FF"
+    ]
+  },
+  {
+    "id": 179,
+    "name": "Forward Flow BU/YE/CN/VT",
+    "category": "Liquid Flows & Waves",
+    "direction": "forward",
+    "colors": [
+      "#2979FF",
+      "#FFEA00",
+      "#00E5FF",
+      "#D500F9"
+    ]
+  },
+  {
+    "id": 180,
+    "name": "Backward Flow BU/YE/CN/VT",
+    "category": "Liquid Flows & Waves",
+    "direction": "backward",
+    "colors": [
+      "#2979FF",
+      "#FFEA00",
+      "#00E5FF",
+      "#D500F9"
+    ]
+  },
+  {
+    "id": 181,
+    "name": "Forward Flow YE/CN/VT/WH",
+    "category": "Liquid Flows & Waves",
+    "direction": "forward",
+    "colors": [
+      "#FFEA00",
+      "#00E5FF",
+      "#D500F9",
+      "#FFFFFF"
+    ]
+  },
+  {
+    "id": 182,
+    "name": "Backward Flow YE/CN/VT/WH",
+    "category": "Liquid Flows & Waves",
+    "direction": "backward",
+    "colors": [
+      "#FFEA00",
+      "#00E5FF",
+      "#D500F9",
+      "#FFFFFF"
+    ]
+  },
+  {
+    "id": 183,
+    "name": "Forward Swab 7 COLORS",
+    "category": "Swabs",
+    "direction": "forward",
+    "colors": [
+      "#FF1744",
+      "#FF9100",
+      "#FFEA00",
+      "#00E676",
+      "#00E5FF",
+      "#2979FF",
+      "#D500F9"
+    ]
+  },
+  {
+    "id": 184,
+    "name": "Backward Swab 7 COLORS",
+    "category": "Swabs",
+    "direction": "backward",
+    "colors": [
+      "#FF1744",
+      "#FF9100",
+      "#FFEA00",
+      "#00E676",
+      "#00E5FF",
+      "#2979FF",
+      "#D500F9"
+    ]
+  },
+  {
+    "id": 185,
+    "name": "Forward Swab RD/GN/BU",
+    "category": "Swabs",
+    "direction": "forward",
+    "colors": [
+      "#FF1744",
+      "#00E676",
+      "#2979FF"
+    ]
+  },
+  {
+    "id": 186,
+    "name": "Backward Swab RD/GN/BU",
+    "category": "Swabs",
+    "direction": "backward",
+    "colors": [
+      "#FF1744",
+      "#00E676",
+      "#2979FF"
+    ]
+  },
+  {
+    "id": 187,
+    "name": "Forward Swab YE/CN/VT",
+    "category": "Swabs",
+    "direction": "forward",
+    "colors": [
+      "#FFEA00",
+      "#00E5FF",
+      "#D500F9"
+    ]
+  },
+  {
+    "id": 188,
+    "name": "Backward Swab YE/CN/VT",
+    "category": "Swabs",
+    "direction": "backward",
+    "colors": [
+      "#FFEA00",
+      "#00E5FF",
+      "#D500F9"
+    ]
+  },
+  {
+    "id": 189,
+    "name": "Forward Swab RD",
+    "category": "Swabs",
+    "direction": "forward",
+    "colors": [
+      "#FF1744"
+    ]
+  },
+  {
+    "id": 190,
+    "name": "Backward Swab RD",
+    "category": "Swabs",
+    "direction": "backward",
+    "colors": [
+      "#FF1744"
+    ]
+  },
+  {
+    "id": 191,
+    "name": "Forward Swab GN",
+    "category": "Swabs",
+    "direction": "forward",
+    "colors": [
+      "#00E676"
+    ]
+  },
+  {
+    "id": 192,
+    "name": "Backward Swab GN",
+    "category": "Swabs",
+    "direction": "backward",
+    "colors": [
+      "#00E676"
+    ]
+  },
+  {
+    "id": 193,
+    "name": "Forward Swab BU",
+    "category": "Swabs",
+    "direction": "forward",
+    "colors": [
+      "#2979FF"
+    ]
+  },
+  {
+    "id": 194,
+    "name": "Backward Swab BU",
+    "category": "Swabs",
+    "direction": "backward",
+    "colors": [
+      "#2979FF"
+    ]
+  },
+  {
+    "id": 195,
+    "name": "Forward Swab YE",
+    "category": "Swabs",
+    "direction": "forward",
+    "colors": [
+      "#FFEA00"
+    ]
+  },
+  {
+    "id": 196,
+    "name": "Backward Swab YE",
+    "category": "Swabs",
+    "direction": "backward",
+    "colors": [
+      "#FFEA00"
+    ]
+  },
+  {
+    "id": 197,
+    "name": "Forward Swab CN",
+    "category": "Swabs",
+    "direction": "forward",
+    "colors": [
+      "#00E5FF"
+    ]
+  },
+  {
+    "id": 198,
+    "name": "Forward Swab CN",
+    "category": "Swabs",
+    "direction": "forward",
+    "colors": [
+      "#00E5FF"
+    ]
+  },
+  {
+    "id": 199,
+    "name": "Forward Swab VT",
+    "category": "Swabs",
+    "direction": "forward",
+    "colors": [
+      "#D500F9"
+    ]
+  },
+  {
+    "id": 200,
+    "name": "Forward Swab VT",
+    "category": "Swabs",
+    "direction": "forward",
+    "colors": [
+      "#D500F9"
+    ]
+  },
+  {
+    "id": 201,
+    "name": "Forward Swab WH",
+    "category": "Swabs",
+    "direction": "forward",
+    "colors": [
+      "#FFFFFF"
+    ]
+  },
+  {
+    "id": 202,
+    "name": "Forward Swab WH",
+    "category": "Swabs",
+    "direction": "forward",
+    "colors": [
+      "#FFFFFF"
+    ]
+  },
+  {
+    "id": 203,
+    "name": "Open Curtain Swab 7 COLORS",
+    "category": "Swabs",
+    "direction": "split",
+    "colors": [
+      "#FF1744",
+      "#FF9100",
+      "#FFEA00",
+      "#00E676",
+      "#00E5FF",
+      "#2979FF",
+      "#D500F9"
+    ]
+  },
+  {
+    "id": 204,
+    "name": "Close Curtain Swab 7 COLORS",
+    "category": "Swabs",
+    "direction": "split",
+    "colors": [
+      "#FF1744",
+      "#FF9100",
+      "#FFEA00",
+      "#00E676",
+      "#00E5FF",
+      "#2979FF",
+      "#D500F9"
+    ]
+  },
+  {
+    "id": 205,
+    "name": "Open Curtain Swab RD/GN/BU",
+    "category": "Swabs",
+    "direction": "split",
+    "colors": [
+      "#FF1744",
+      "#00E676",
+      "#2979FF"
+    ]
+  },
+  {
+    "id": 206,
+    "name": "Close Curtain Swab RD/GN/BU",
+    "category": "Swabs",
+    "direction": "split",
+    "colors": [
+      "#FF1744",
+      "#00E676",
+      "#2979FF"
+    ]
+  },
+  {
+    "id": 207,
+    "name": "Open Curtain Swab BU/YE",
+    "category": "Swabs",
+    "direction": "split",
+    "colors": [
+      "#2979FF",
+      "#FFEA00"
+    ]
+  },
+  {
+    "id": 208,
+    "name": "Close Curtain Swab BU/YE",
+    "category": "Swabs",
+    "direction": "split",
+    "colors": [
+      "#2979FF",
+      "#FFEA00"
+    ]
+  },
+  {
+    "id": 209,
+    "name": "Open Curtain Swab CN/VT",
+    "category": "Swabs",
+    "direction": "split",
+    "colors": [
+      "#00E5FF",
+      "#D500F9"
+    ]
+  },
+  {
+    "id": 210,
+    "name": "Close Curtain Swab CN/VT",
+    "category": "Swabs",
+    "direction": "split",
+    "colors": [
+      "#00E5FF",
+      "#D500F9"
+    ]
+  }
+]

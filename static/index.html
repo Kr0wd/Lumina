@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LUMINA, strip control</title>
+  <meta name="description" content="Turns whatever this PC plays into light on a 148-LED strip.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><rect x='6' y='6' width='12' height='12' rx='2' fill='%23FF5500'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400&family=Plus+Jakarta+Sans:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="dark-theme">
+
+  <!-- Toast Notification Container -->
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <!-- Fullscreen Immersive Visualizer Theater Mode Overlay -->
+  <div id="theaterOverlay" class="theater-overlay">
+    <div class="theater-backdrop"></div>
+    <div class="theater-header">
+      <div class="theater-track-meta">
+        <span class="theater-tag">Theater</span>
+        <h2 id="theaterTitle" class="theater-title">No music detected</h2>
+        <p id="theaterArtist" class="theater-artist">Ready for playback</p>
+      </div>
+      <div class="theater-actions">
+        <div class="theater-quick-brightness">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line></svg>
+          <input type="range" id="theaterBrightnessSlider" aria-label="Brightness" min="0" max="100" value="100" class="custom-range range-compact" />
+          <span id="theaterBrightnessVal" class="theater-val">100%</span>
+        </div>
+        <button id="exitTheaterBtn" class="theater-btn" title="Exit Fullscreen (Esc)">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+          <span>Exit</span>
+        </button>
+      </div>
+    </div>
+    <div class="theater-stage">
+      <div class="theater-art-center">
+        <img id="theaterArtImg" src="/api/album-art" alt="Theater Album Art" class="theater-art-img" />
+      </div>
+      <div class="theater-spectrum-wrap">
+        <canvas id="theaterCanvas" role="img" aria-label="Live light show preview" width="960" height="220"></canvas>
+      </div>
+    </div>
+    <div class="theater-footer">
+      <canvas id="theaterStrip" role="img" aria-label="Live LED strip preview" class="theater-strip"></canvas>
+      <div class="theater-status-row">
+        <span id="theaterModeBadge" class="theater-pill">Beat pulse</span>
+        <span id="theaterEmotionBadge" class="theater-pill">Serenity</span>
+        <span id="theaterRgbBadge" class="theater-pill">RGB(0, 0, 0)</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Keyboard Shortcuts Modal -->
+  <div id="shortcutsModal" class="modal-backdrop">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-title-group">
+          <h3 class="modal-title">Keyboard Shortcuts</h3>
+        </div>
+        <button id="closeShortcutsBtn" aria-label="Close" class="modal-close-btn">&times;</button>
+      </div>
+      <div class="modal-body shortcuts-grid">
+        <div class="shortcut-item"><kbd>Space</kbd><span>Power on or off</span></div>
+        <div class="shortcut-item"><kbd>F</kbd><span>Theater</span></div>
+        <div class="shortcut-item"><kbd>1</kbd> - <kbd>5</kbd><span>Switch tab</span></div>
+        <div class="shortcut-item"><kbd>←</kbd> / <kbd>→</kbd><span>Previous or next pattern</span></div>
+        <div class="shortcut-item"><kbd>R</kbd><span>Random effect</span></div>
+        <div class="shortcut-item"><kbd>/</kbd><span>Search effects</span></div>
+        <div class="shortcut-item"><kbd>W</kbd><span>Wake the strip</span></div>
+        <div class="shortcut-item"><kbd>Esc</kbd><span>Close</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- App Main Wrapper -->
+  <div class="app-container">
+
+    <!-- Top Navigation & Master Controls Header -->
+    <header class="app-header">
+      <div class="header-left">
+        <div class="brand">
+          <div class="brand-symbol">
+            <span class="symbol-core"></span>
+            
+          </div>
+          <div class="brand-text">
+            <div class="brand-title-row">
+              <h1 class="brand-title">LUMINA</h1>
+            </div>
+            <span class="brand-tag">Light from whatever this PC plays</span>
+          </div>
+        </div>
+
+        <div class="header-brightness-group" title="Strip brightness">
+          <div class="brightness-icon-wrap">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="5"></circle>
+              <line x1="12" y1="1" x2="12" y2="3"></line>
+              <line x1="12" y1="21" x2="12" y2="23"></line>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+              <line x1="1" y1="12" x2="3" y2="12"></line>
+              <line x1="21" y1="12" x2="23" y2="12"></line>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+          </div>
+          <input type="range" id="headerBrightnessSlider" aria-label="Brightness" min="0" max="100" value="100" class="custom-range range-compact" />
+          <span id="headerBrightnessVal" class="header-val-pill">100%</span>
+          <div class="quick-bright-ticks">
+            <button type="button" class="bright-tick" data-val="25">25%</button>
+            <button type="button" class="bright-tick" data-val="50">50%</button>
+            <button type="button" class="bright-tick" data-val="75">75%</button>
+            <button type="button" class="bright-tick active" data-val="100">100%</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="header-status-panel">
+        <button type="button" id="headerMenuBtn" class="icon-round-btn header-menu-btn" aria-label="Status and Actions" aria-haspopup="true" aria-expanded="false" aria-controls="headerMenu" title="Status and Actions">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg>
+        </button>
+
+        <div class="header-menu" id="headerMenu">
+        <div id="bleStatusBadge" class="status-badge ble-disconnected" title="Output">
+          <span class="indicator-dot"></span>
+          <span id="bleStatusText" class="badge-label">Connecting</span>
+        </div>
+
+        <div id="audioStatusBadge" class="status-badge audio-active" title="System audio loopback, no microphone">
+          <div class="mini-vu-bars" id="miniVuBars">
+            <span class="vu-bar"></span><span class="vu-bar"></span><span class="vu-bar"></span><span class="vu-bar"></span>
+          </div>
+          <span id="audioStatusText" class="badge-label">Audio</span>
+        </div>
+
+        <button id="wakeStripBtn" class="action-btn wake-strip-btn" title="Turn the strip back on after it was switched off elsewhere (W)" aria-label="Wake Strip">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor">
+            <path d="M12 2v10M6.3 6.3a8 8 0 1 0 11.4 0"/>
+          </svg>
+          <span id="wakeBtnLabel">Wake</span>
+        </button>
+
+        <button id="btnTheaterMode" class="action-btn theater-btn-trigger" title="Theater (F)">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path>
+          </svg>
+          <span>Theater</span>
+        </button>
+
+        <button id="btnOpenShortcuts" class="icon-round-btn" title="Keyboard Shortcuts (?)">
+          <span>?</span>
+          <span class="menu-only">Keyboard Shortcuts</span>
+        </button>
+        </div>
+
+        <button id="masterPowerBtn" class="power-toggle-btn active" title="Power (Space)" aria-label="Toggle Power">
+          <span class="power-status-dot"></span>
+          <span id="powerBtnLabel">On</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- The strip: every LED, in the colors actually being sent -->
+    <article class="card led-strip-card" id="ledStripCard">
+      <div class="card-header-mini">
+        <div class="strip-header-meta">
+          <span class="hardware-label-badge">Strip</span>
+          <span class="mac-label" id="stripTargetLabel">148 LEDs</span>
+          <button type="button" id="flipOrientationBtn" class="flip-orientation-btn" aria-pressed="false" title="Flip Orientation: reverse the strip and the preview">⇄ Left-to-Right</button>
+        </div>
+        <div class="rgb-pill-wrap" id="copyRgbBtn" title="Copy color">
+          <span class="rgb-indicator-chip" id="rgbColorChip"></span>
+          <span id="liveRgbLabel" class="live-rgb-label">RGB(0, 0, 0)</span>
+        </div>
+      </div>
+      <div class="led-strip-container">
+        <canvas id="virtualLedStrip" role="img" aria-label="Live LED strip preview" class="virtual-strip"></canvas>
+        <span id="stripNote" class="strip-note"></span>
+        <div class="strip-scale"><span>1</span><span>74</span><span>148</span></div>
+      </div>
+      <div id="dualZoneHud" class="dual-zone-hud">
+        <div class="zone-badge zone-1-badge" id="zone1Badge">
+          <span class="zone-tag">Left</span>
+          <span class="zone-desc" id="zone1Desc">Kick / 808</span>
+          <span class="zone-meter-bar"><span id="zone1MeterFill" class="zone-meter-fill"></span></span>
+        </div>
+        <div class="zone-mode-tag" id="zoneModeTag">Dual split</div>
+        <div class="zone-badge zone-2-badge" id="zone2Badge">
+          <span class="zone-tag">Right</span>
+          <span class="zone-desc" id="zone2Desc">Snare / vocal</span>
+          <span class="zone-meter-bar"><span id="zone2MeterFill" class="zone-meter-fill"></span></span>
+        </div>
+      </div>
+    </article>
+
+    <!-- Main Grid Workspace -->
+    <main class="dashboard-grid">
+
+      <!-- LEFT COLUMN: Live Studio Monitor (Now Playing + Strip + Spectrum + Affective Emotion) -->
+      <aside class="visualizer-column">
+
+        <!-- Now Playing Card with MPRIS Auto-Recognition -->
+        <article class="card now-playing-card" id="nowPlayingCard">
+          <div class="now-playing-inner">
+            <div class="album-art-wrapper" id="albumArtWrapper">
+              <img id="albumArtImg" src="/api/album-art" alt="Album Cover" class="album-art" />
+            </div>
+
+            <div class="track-info-container">
+              <span class="audio-source-tag">System audio</span>
+
+              <div class="track-title-wrap">
+                <h2 id="trackTitle" class="track-title" title="Track Title">Looking for a player</h2>
+              </div>
+              <p id="trackArtist" class="track-artist">Nothing recognized yet</p>
+              <p id="trackAlbum" class="track-album"></p>
+
+              <!-- Progress bar & timestamps -->
+              <div class="track-progress-wrapper">
+                <div class="progress-bar-bg">
+                  <div id="trackProgressBar" class="progress-bar-fill" style="width: 0%;"></div>
+                </div>
+                <div class="time-stamps">
+                  <span id="timeCurrent">0:00</span>
+                  <span id="timeTotal">0:00</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Live Audio Spectrum Analyzer Canvas & Affective MER HUD -->
+        <article class="card spectrum-card">
+          <div class="card-header-mini">
+            <div class="card-caption-group">
+              <span class="card-caption">Spectrum</span>
+              <span id="activeModeBadge" class="mode-pill-badge">Beat pulse</span>
+            </div>
+            <div class="audio-metrics-mini">
+              <span id="rmsMeterText" class="metric-tag">RMS 0.0</span>
+            </div>
+          </div>
+
+          <div class="spectrum-canvas-wrapper">
+            <canvas id="spectrumCanvas" role="img" aria-label="Live audio spectrum" width="640" height="160"></canvas>
+            <div class="frequency-band-labels">
+              <span>Sub</span>
+              <span>Kick</span>
+              <span>Vocal</span>
+              <span>Highs</span>
+            </div>
+          </div>
+
+          <!-- DSP Live Reactive Radial Gauges -->
+          <div class="dsp-gauges-row">
+            <div class="dsp-gauge-item" id="gaugeKick">
+              <div class="gauge-ring">
+                <span class="gauge-dot"></span>
+              </div>
+              <div class="gauge-info">
+                <span class="gauge-name">Kick</span>
+                <span class="gauge-status" id="kickStatusText">Idle</span>
+              </div>
+            </div>
+
+            <div class="dsp-gauge-item" id="gaugeVocal">
+              <div class="gauge-ring">
+                <span class="gauge-dot"></span>
+              </div>
+              <div class="gauge-info">
+                <span class="gauge-name">Vocal</span>
+                <span class="gauge-status" id="vocalStatusText">No voice</span>
+              </div>
+            </div>
+
+            <div class="dsp-gauge-item" id="gaugeTension">
+              <div class="gauge-ring">
+                <span class="gauge-dot"></span>
+              </div>
+              <div class="gauge-info">
+                <span class="gauge-name">Build-up</span>
+                <span class="gauge-status" id="tensionStatusText">0%</span>
+              </div>
+            </div>
+
+            <div class="dsp-gauge-item" id="gaugeDrop">
+              <div class="gauge-ring">
+                <span class="gauge-dot"></span>
+              </div>
+              <div class="gauge-info">
+                <span class="gauge-name">Drop</span>
+                <span class="gauge-status" id="dropStatusText">Armed</span>
+              </div>
+            </div>
+          </div>
+          <div class="mer-radar-container">
+            <div class="mer-radar-header">
+              <span class="radar-label">Emotion</span>
+              <div class="radar-state-pills">
+                <span id="merQuadrantText" class="mer-quadrant-badge serenity">Serenity</span>
+                <span id="merCoordsText" class="mer-coords-badge">V +0.00  A +0.00</span>
+              </div>
+            </div>
+
+            <div class="mer-radar-content">
+              <!-- Interactive 2D Emotion Plot -->
+              <div class="radar-plot-box" id="radarPlotBox">
+                <div class="radar-crosshair-h"></div>
+                <div class="radar-crosshair-v"></div>
+                <div class="radar-quadrant-label q-tl">Tension</div>
+                <div class="radar-quadrant-label q-tr">Joy</div>
+                <div class="radar-quadrant-label q-bl">Sad</div>
+                <div class="radar-quadrant-label q-br">Calm</div>
+                <div id="radarTargetDot" class="radar-target-dot" style="top: 50%; left: 50%;"></div>
+              </div>
+
+              <!-- Safety status cards -->
+              <div class="safety-pills-col">
+                <div class="safety-indicator-box">
+                  <span class="safety-sub-label">Anti-Strobe</span>
+                  <span id="antiStrobeBadge" class="safety-badge safe">On</span>
+                </div>
+                <div class="safety-indicator-box">
+                  <span class="safety-sub-label">Night colors</span>
+                  <span id="circadianBadge" class="safety-badge day">Day</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </aside>
+
+      <!-- RIGHT COLUMN: Primary Navigation & Multi-Tab Studio Center -->
+      <section class="controls-column">
+
+        <!-- Unified Primary Navigation Tab Bar -->
+        <nav class="effects-tabs-nav" role="tablist">
+          <span class="seg-pill" aria-hidden="true"></span>
+          <button id="tabAppEffects" aria-controls="appEffectsTabContent" class="tab-btn active" role="tab" aria-selected="true" data-tab="app_effects">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+            </svg>
+            <span>Pattern Library</span>
+            <span class="tab-count-chip ">210</span>
+          </button>
+
+          <button id="tabCustomEffects" aria-controls="customEffectsTabContent" class="tab-btn" role="tab" aria-selected="false" data-tab="custom">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M2 12c4-4 8 4 12 0s8 4 12 0"></path>
+              <path d="M9 18V5l12-2v13"></path>
+            </svg>
+            <span>Custom Effects</span>
+            <span id="customTabCount" class="tab-count-chip">195</span>
+          </button>
+
+          <button id="tabWledEffects" aria-controls="wledEffectsTabContent" class="tab-btn" role="tab" aria-selected="false" data-tab="wled_effects">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="4" y="4" width="16" height="16" rx="2"></rect>
+              <rect x="9" y="9" width="6" height="6"></rect>
+              <line x1="9" y1="1" x2="9" y2="4"></line>
+              <line x1="15" y1="1" x2="15" y2="4"></line>
+              <line x1="9" y1="20" x2="9" y2="23"></line>
+              <line x1="15" y1="20" x2="15" y2="23"></line>
+              <line x1="20" y1="9" x2="23" y2="9"></line>
+              <line x1="20" y1="14" x2="23" y2="14"></line>
+              <line x1="1" y1="9" x2="4" y2="9"></line>
+              <line x1="1" y1="14" x2="4" y2="14"></line>
+            </svg>
+            <span>WLED Effects</span>
+            <span id="wledTabCount" class="tab-count-chip ">163</span>
+          </button>
+
+          <button id="tabColors" aria-controls="colorsTabContent" class="tab-btn" role="tab" aria-selected="false" data-tab="colors">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="13.5" cy="6.5" r=".5" fill="currentColor"></circle>
+              <circle cx="17.5" cy="10.5" r=".5" fill="currentColor"></circle>
+              <circle cx="8.5" cy="7.5" r=".5" fill="currentColor"></circle>
+              <circle cx="6.5" cy="12.5" r=".5" fill="currentColor"></circle>
+              <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.563-2.512 5.563-5.563C22 6.5 17.5 2 12 2z"></path>
+            </svg>
+            <span>Colors</span>
+          </button>
+
+          <button id="tabDynamics" aria-controls="dynamicsTabContent" class="tab-btn" role="tab" aria-selected="false" data-tab="dynamics">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="4" y1="21" x2="4" y2="14"></line>
+              <line x1="4" y1="10" x2="4" y2="3"></line>
+              <line x1="12" y1="21" x2="12" y2="12"></line>
+              <line x1="12" y1="8" x2="12" y2="3"></line>
+              <line x1="20" y1="21" x2="20" y2="16"></line>
+              <line x1="20" y1="12" x2="20" y2="3"></line>
+            </svg>
+            <span>Tuning</span>
+          </button>
+        </nav>
+
+        <!-- TAB 1: PATTERN LIBRARY (210 factory IC patterns, factory colours: no palette picker) -->
+        <div id="appEffectsTabContent" class="tab-content active" role="tabpanel" aria-labelledby="tabAppEffects">
+          <div class="effects-catalog-wrapper">
+
+            <!-- Music Reactive Speed Sync Panel -->
+            <div class="hw-music-sync-card">
+              <div class="hw-sync-top">
+                <div class="hw-sync-title-group">
+                  <span class="hw-sync-title">Follow the music</span>
+                  <span class="hw-sync-sub">Patterns speed up on bass hits</span>
+                </div>
+                <div class="hw-sync-toggle-wrap">
+                  <label class="switch-label" for="hwMusicReactiveToggle">
+                    <span class="switch-title">Sync to beats</span>
+                  </label>
+                  <input type="checkbox" id="hwMusicReactiveToggle" class="custom-toggle" checked />
+                </div>
+              </div>
+
+              <div class="hw-sync-controls-grid">
+                <div class="hw-mode-pill-row">
+                  <span class="hw-mode-pill-label">Follows</span>
+                  <div class="hw-mode-pills" id="hwSpeedModePills">
+                    <button type="button" class="hw-mode-pill active" data-mode="auto" id="btnHwModeAuto" title="Beat or voice, whichever leads">Auto</button>
+                    <button type="button" class="hw-mode-pill" data-mode="beat" id="btnHwModeBeat" title="Kick and bass">Beat</button>
+                    <button type="button" class="hw-mode-pill" data-mode="vocal" id="btnHwModeVocal" title="Vocal melody">Vocal</button>
+                  </div>
+                </div>
+
+                <div class="hw-speed-slider-group">
+                  <div class="hw-slider-header">
+                    <span class="hw-slider-label">Base speed</span>
+                    <span id="hwBaseSpeedVal" class="hw-slider-num">50%</span>
+                  </div>
+                  <input type="range" id="hwBaseSpeedSlider" aria-label="Base speed" min="5" max="100" value="50" class="custom-range range-compact" />
+                </div>
+
+                <div class="hw-live-speed-status">
+                  <div class="hw-live-speed-badge">
+                    <span class="hw-pulse-dot" id="hwLiveSpeedDot"></span>
+                    <span class="hw-speed-tag">Speed now</span>
+                    <span class="hw-speed-num" id="hwLiveSpeedNum">50 / 100</span>
+                    <span class="hw-speed-mode-tag" id="hwSpeedModeTag">Beat sync</span>
+                  </div>
+                  <div class="hw-speed-ramp-meter" title="Dynamic Beat Speed Ramp">
+                    <div class="hw-speed-ramp-fill" id="hwSpeedRampFill" style="width: 50%;"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Sticky Search & Navigation Toolbar -->
+            <div class="effects-nav-toolbar">
+              <div class="effects-search-box">
+                <svg class="search-svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <input type="text" id="effectSearchInput" aria-label="Search patterns" class="effects-search-field" placeholder="Search 210 patterns" />
+                <button id="clearSearchBtn" aria-label="Clear search" class="clear-input-btn" title="Clear" style="display: none;">&times;</button>
+              </div>
+
+              <div class="effects-quick-navigator">
+                <button id="btnPrevPattern" class="quick-nav-btn" title="Previous pattern">
+                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                  <span>Prev</span>
+                </button>
+
+                <div class="pattern-jump-group">
+                  <span class="jump-hash">#</span>
+                  <input type="number" id="patternJumpInput" aria-label="Pattern number" min="1" max="210" value="1" class="jump-number-field" title="Pattern number" />
+                  <span class="jump-limit">/ 210</span>
+                </div>
+
+                <button id="btnNextPattern" class="quick-nav-btn" title="Next pattern">
+                  <span>Next</span>
+                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                </button>
+
+                <button id="btnRandomPattern" class="quick-nav-btn random-btn" title="Random (R)">
+                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 3 21 3 21 8"></polyline><line x1="4" y1="20" x2="21" y2="3"></line><polyline points="21 16 21 21 16 21"></polyline><line x1="15" y1="15" x2="21" y2="21"></line><line x1="4" y1="4" x2="9" y2="9"></line></svg>
+                  <span>Random</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Category Filter Chips -->
+            <div class="effects-category-chips-wrap">
+              <div class="effects-category-chips" id="effectsCategoryChips">
+                <button class="cat-chip active" data-category="all">All (210)</button>
+                <button class="cat-chip fav-chip" data-category="favorites">Favorites (<span id="favCount">0</span>)</button>
+                <button class="cat-chip" data-category="Dreaming & Rainbow">Dreaming (4)</button>
+                <button class="cat-chip" data-category="Streaming">Streaming (18)</button>
+                <button class="cat-chip" data-category="Trailing">Trailing (16)</button>
+                <button class="cat-chip" data-category="Curtains & Splits">Curtains (28)</button>
+                <button class="cat-chip" data-category="Liquid Flows & Waves">Flows & Waves (22)</button>
+                <button class="cat-chip" data-category="Color Runs & Chases">Runs & Chases (44)</button>
+                <button class="cat-chip" data-category="Horse Race">Horse Race (14)</button>
+                <button class="cat-chip" data-category="Follow Spot & Flutter">Spot & Flutter (14)</button>
+                <button class="cat-chip" data-category="Strobe, Hop & Gradual">Strobes (4)</button>
+                <button class="cat-chip" data-category="Swabs">Swabs (28)</button>
+                <button class="cat-chip" data-category="Multi-Color">Multi-Color (18)</button>
+              </div>
+            </div>
+
+            <!-- Filter Status Bar -->
+            <div class="effects-filter-status">
+              <span id="effectsCountLabel" class="effects-count-label">210 of 210</span>
+              <span id="activeHwPatternBadge" class="active-hw-badge"></span>
+            </div>
+
+            <!-- Dynamic Effect Cards Grid -->
+            <div id="hwPatternsGrid" class="hw-patterns-grid">
+              <!-- Rendered via JavaScript -->
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: CUSTOM EFFECTS (Audio Reactive / Motion Streams / Ambient), palette-sampled -->
+        <div id="customEffectsTabContent" class="tab-content" role="tabpanel" aria-labelledby="tabCustomEffects">
+          <div class="custom-fx-toolbar">
+            <div class="custom-subtabs" role="tablist" aria-label="Custom effect groups">
+              <span class="seg-pill" aria-hidden="true"></span>
+              <button type="button" class="subtab-btn active" role="tab" aria-selected="true" data-group="audio" id="subtabAudio" aria-controls="customGroup_audio">Audio Reactive <span id="customCount_audio" class="tab-count-chip">65</span></button>
+              <button type="button" class="subtab-btn" role="tab" aria-selected="false" data-group="motion" id="subtabMotion" aria-controls="customGroup_motion">Motion Streams <span id="customCount_motion" class="tab-count-chip">65</span></button>
+              <button type="button" class="subtab-btn" role="tab" aria-selected="false" data-group="ambient" id="subtabAmbient" aria-controls="customGroup_ambient">Ambient <span id="customCount_ambient" class="tab-count-chip">65</span></button>
+            </div>
+          </div>
+          <div id="customGroup_audio" class="modes-grid custom-fx-grid active" role="tabpanel" aria-labelledby="subtabAudio"></div>
+          <div id="customGroup_motion" class="modes-grid custom-fx-grid" role="tabpanel" aria-labelledby="subtabMotion"></div>
+          <div id="customGroup_ambient" class="modes-grid custom-fx-grid" role="tabpanel" aria-labelledby="subtabAmbient"></div>
+        </div>
+
+        <!-- TAB 3: WLED NATIVE EFFECTS -->
+        <div id="wledEffectsTabContent" class="tab-content" role="tabpanel" aria-labelledby="tabWledEffects">
+          <div class="effects-catalog-wrapper">
+
+            <!-- WLED Hardware Engine Control Card -->
+            <div class="hw-music-sync-card">
+              <div class="hw-sync-top">
+                <div class="hw-sync-title-group">
+                  <span class="hw-sync-title">Runs on the ESP32</span>
+                  <span class="hw-sync-sub">WLED draws these itself. Effects under Audio follow the sound from this PC, the rest do not</span>
+                </div>
+                <div class="hw-sync-toggle-wrap">
+                  <span id="activeWledBadge" class="active-hw-badge"></span>
+                </div>
+              </div>
+
+              <div class="hw-sync-controls-grid">
+                <!-- Speed Slider -->
+                <div class="hw-speed-slider-group">
+                  <div class="hw-slider-header">
+                    <span class="hw-slider-label">Speed</span>
+                    <span id="wledSpeedVal" class="hw-slider-num">128 (50%)</span>
+                  </div>
+                  <input type="range" id="wledSpeedSlider" aria-label="WLED effect speed" min="0" max="255" value="128" class="custom-range range-compact" />
+                </div>
+
+                <!-- Intensity Slider -->
+                <div class="hw-speed-slider-group">
+                  <div class="hw-slider-header">
+                    <span class="hw-slider-label">Intensity</span>
+                    <span id="wledIntensityVal" class="hw-slider-num">128 (50%)</span>
+                  </div>
+                  <input type="range" id="wledIntensitySlider" aria-label="WLED effect intensity" min="0" max="255" value="128" class="custom-range range-compact" />
+                </div>
+              </div>
+            </div>
+
+            <!-- Sticky Search & Navigation Toolbar -->
+            <div class="effects-nav-toolbar">
+              <div class="effects-search-box">
+                <svg class="search-svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <input type="text" id="wledSearchInput" aria-label="Search WLED effects" class="effects-search-field" placeholder="Search WLED effects" />
+                <button id="clearWledSearchBtn" aria-label="Clear search" class="clear-input-btn" title="Clear" style="display: none;">&times;</button>
+              </div>
+
+              <div class="effects-quick-navigator">
+                <button id="btnPrevWled" class="quick-nav-btn" title="Previous effect">
+                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                  <span>Prev</span>
+                </button>
+
+                <div class="pattern-jump-group">
+                  <span class="jump-hash">#</span>
+                  <input type="number" id="wledJumpInput" aria-label="WLED effect number" min="0" max="219" value="0" class="jump-number-field" title="Effect number" />
+                  <span class="jump-limit">/ 219</span>
+                </div>
+
+                <button id="btnNextWled" class="quick-nav-btn" title="Next effect">
+                  <span>Next</span>
+                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                </button>
+
+                <button id="btnRandomWled" class="quick-nav-btn random-btn" title="Random">
+                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 3 21 3 21 8"></polyline><line x1="4" y1="20" x2="21" y2="3"></line><polyline points="21 16 21 21 16 21"></polyline><line x1="15" y1="15" x2="21" y2="21"></line><line x1="4" y1="4" x2="9" y2="9"></line></svg>
+                  <span>Random</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Category Filter Chips -->
+            <div class="effects-category-chips-wrap">
+              <div class="effects-category-chips" id="wledCategoryChips">
+                <button class="cat-chip active" data-category="all">All</button>
+                <button class="cat-chip fav-chip" data-category="favorites">Favorites (<span id="wledFavCount">0</span>)</button>
+                <button class="cat-chip" data-category="classics">Classics</button>
+                <button class="cat-chip" data-category="fire">Fire & Atmosphere</button>
+                <button class="cat-chip" data-category="chases">Running & Chases</button>
+                <button class="cat-chip" data-category="cosmic">Cosmic & Waves</button>
+                <button class="cat-chip" data-category="audio">Audio</button>
+              </div>
+            </div>
+
+            <!-- Filter Status Bar -->
+            <div class="effects-filter-status">
+              <span id="wledCountLabel" class="effects-count-label"></span>
+            </div>
+
+            <!-- Dynamic Effect Cards Grid -->
+            <div id="wledEffectsGrid" class="hw-patterns-grid">
+              <!-- Rendered via JavaScript -->
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 4: COLORS STUDIO -->
+        <div id="colorsTabContent" class="tab-content" role="tabpanel" aria-labelledby="tabColors">
+          <div class="color-studio-container">
+
+            <!-- Dedicated Static Color Wheel & Calibrated CCT White Ladder (Zero Dynamic Effects) -->
+            <article class="card custom-color-card">
+              <div class="card-header-row">
+                <div class="card-header-left">
+                  <div class="card-title-group">
+                    <h3 class="card-title">Architectural Color Studio</h3>
+                    <p class="card-subtitle">Static solid color & calibrated CCT whites (stops animations)</p>
+                  </div>
+                </div>
+                <div class="current-hex-preview" id="copyHexBadge" title="Copy" role="button" tabindex="0" aria-label="Copy hex value">
+                  <span id="colorPreviewDot" class="swatch-bubble"></span>
+                  <span id="colorHexText" class="swatch-hex">#FF1E50</span>
+                </div>
+              </div>
+
+              <div class="color-studio">
+                <div class="wheel-box">
+                  <canvas id="hsvWheel" width="240" height="240" role="slider" tabindex="0" aria-label="Hue and saturation" aria-valuemin="0" aria-valuemax="360" aria-valuenow="0" aria-valuetext="Hue 0 degrees, saturation 100 percent"></canvas>
+                  <div class="color-field">
+                    <label class="tool-sub-label" for="hsvValue">Color value</label>
+                    <input type="range" id="hsvValue" class="custom-range" min="0" max="100" value="100" />
+                  </div>
+                </div>
+
+                <div class="color-inputs">
+                  <div class="color-field">
+                    <label class="tool-sub-label" for="hexInput">Hex Code</label>
+                    <input type="text" id="hexInput" class="hex-input" value="#FF1E50" maxlength="7" spellcheck="false" autocomplete="off" />
+                  </div>
+                  <div class="color-field">
+                    <label class="tool-sub-label" for="rgbR">Red <span id="rgbRVal" class="rgb-val">255</span></label>
+                    <input type="range" id="rgbR" class="custom-range" min="0" max="255" value="255" />
+                  </div>
+                  <div class="color-field">
+                    <label class="tool-sub-label" for="rgbG">Green <span id="rgbGVal" class="rgb-val">30</span></label>
+                    <input type="range" id="rgbG" class="custom-range" min="0" max="255" value="30" />
+                  </div>
+                  <div class="color-field">
+                    <label class="tool-sub-label" for="rgbB">Blue <span id="rgbBVal" class="rgb-val">80</span></label>
+                    <input type="range" id="rgbB" class="custom-range" min="0" max="255" value="80" />
+                  </div>
+                </div>
+              </div>
+
+              <div class="color-tools-grid">
+                <div class="quick-swatches-box">
+                  <span class="tool-sub-label">Architectural Swatches</span>
+                  <div class="quick-swatch-buttons">
+                    <button type="button" class="swatch-btn" data-hex="#FF2E88" style="background:#FF2E88;" title="Cyberpunk Pink" aria-label="Cyberpunk Pink"></button>
+                    <button type="button" class="swatch-btn" data-hex="#00E5FF" style="background:#00E5FF;" title="Electric Cyan" aria-label="Electric Cyan"></button>
+                    <button type="button" class="swatch-btn" data-hex="#3EB489" style="background:#3EB489;" title="Emerald Mint" aria-label="Emerald Mint"></button>
+                    <button type="button" class="swatch-btn" data-hex="#FFBF00" style="background:#FFBF00;" title="Golden Amber" aria-label="Golden Amber"></button>
+                    <button type="button" class="swatch-btn" data-hex="#7A3CFF" style="background:#7A3CFF;" title="Tokyo Violet" aria-label="Tokyo Violet"></button>
+                  </div>
+                </div>
+
+                <div class="white-presets-box">
+                  <span class="tool-sub-label">Calibrated CCT White Ladder</span>
+                  <div class="white-presets-row">
+                    <button type="button" class="white-preset-btn cct-btn" data-kelvin="1800" title="1800K Match"><span class="white-dot"></span><span>1800K Match</span></button>
+                    <button type="button" class="white-preset-btn cct-btn" data-kelvin="2200" title="2200K Candle"><span class="white-dot"></span><span>2200K Candle</span></button>
+                    <button type="button" class="white-preset-btn cct-btn" data-kelvin="2700" title="2700K Warm White"><span class="white-dot"></span><span>2700K Warm</span></button>
+                    <button type="button" class="white-preset-btn cct-btn" data-kelvin="3500" title="3500K Soft White"><span class="white-dot"></span><span>3500K Soft</span></button>
+                    <button type="button" class="white-preset-btn cct-btn" data-kelvin="4000" title="4000K Neutral"><span class="white-dot"></span><span>4000K Neutral</span></button>
+                    <button type="button" class="white-preset-btn cct-btn" data-kelvin="6500" title="6500K Daylight"><span class="white-dot"></span><span>6500K Daylight</span></button>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- STRIP COLOR ORDER CALIBRATION & HARDWARE SETTINGS -->
+            <article class="card calibration-card" id="stripCalibrationCard">
+              <div class="card-header-row">
+                <div class="card-header-left">
+                  <div class="card-title-group">
+                    <h3 class="card-title">Color order</h3>
+                    <p class="card-subtitle">Applies to Bluetooth output only. WLED sets color order in its own settings</p>
+                  </div>
+                </div>
+                <span class="active-badge" id="currentColorOrderBadge">RGB (Standard)</span>
+              </div>
+
+              <div class="calibration-controls-grid">
+                <div class="calibration-order-selector">
+                  <label class="control-label" id="colorOrderSelectLabel">Channels</label>
+                  <div class="color-order-pills" id="colorOrderPills">
+                    <button type="button" class="order-pill active" data-order="rgb">RGB (Standard)</button>
+                    <button type="button" class="order-pill" data-order="rbg">RBG (Alt)</button>
+                    <button type="button" class="order-pill" data-order="grb">GRB (WS2812B)</button>
+                    <button type="button" class="order-pill" data-order="bgr">BGR</button>
+                  </div>
+                </div>
+
+                <div class="calibration-test-row">
+                  <span class="control-label">Test colors</span>
+                  <div class="test-swatch-buttons">
+                    <button type="button" class="test-swatch-btn btn-test-red" data-color="red" title="Show red">
+                      <span class="swatch-dot" style="background: #ff1744;"></span>
+                      <span>Red</span>
+                    </button>
+                    <button type="button" class="test-swatch-btn btn-test-green" data-color="green" title="Show green">
+                      <span class="swatch-dot" style="background: #00e676;"></span>
+                      <span>Green</span>
+                    </button>
+                    <button type="button" class="test-swatch-btn btn-test-blue" data-color="blue" title="Show blue">
+                      <span class="swatch-dot" style="background: #2979ff;"></span>
+                      <span>Blue</span>
+                    </button>
+                    <button type="button" class="test-swatch-btn btn-test-white" data-color="white" title="Show white">
+                      <span class="swatch-dot" style="background: #ffffff;"></span>
+                      <span>White</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+          </div>
+        </div>
+
+        <!-- TAB 5: TUNING -->
+        <div id="dynamicsTabContent" class="tab-content" role="tabpanel" aria-labelledby="tabDynamics">
+          <div class="dynamics-studio-container">
+
+            <article class="card sliders-card">
+              <div class="card-header-row">
+                <div class="card-header-left">
+                  <div class="card-title-group">
+                    <h3 class="card-title">Tuning</h3>
+                    <p class="card-subtitle">How strongly and how quickly the strip reacts</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="sliders-grid">
+                <!-- Brightness -->
+                <div class="slider-control-group">
+                  <div class="slider-meta">
+                    <label for="brightnessSlider" class="slider-label">Brightness</label>
+                    <span id="brightnessValText" class="slider-value">100%</span>
+                  </div>
+                  <input type="range" id="brightnessSlider" min="0" max="100" value="100" class="custom-range" />
+                  <span class="slider-hint">Sets WLED brightness for the whole strip</span>
+                </div>
+
+                <!-- Audio Sensitivity -->
+                <div class="slider-control-group">
+                  <div class="slider-meta">
+                    <label for="sensitivitySlider" class="slider-label">Sensitivity</label>
+                    <span id="sensitivityValText" class="slider-value">1.00x</span>
+                  </div>
+                  <input type="range" id="sensitivitySlider" min="50" max="250" value="100" class="custom-range" />
+                  <span class="slider-hint">Higher reacts more to quiet music</span>
+                </div>
+
+                <!-- Flow & Effect Speed -->
+                <div class="slider-control-group">
+                  <div class="slider-meta">
+                    <label for="speedSlider" class="slider-label">Speed</label>
+                    <span id="speedValText" class="slider-value">1.00x</span>
+                  </div>
+                  <input type="range" id="speedSlider" min="50" max="250" value="100" class="custom-range" />
+                  <span class="slider-hint">How fast rivers, drifts and patterns move</span>
+                </div>
+
+                <!-- Light Fluidity & Slew-Rate Smoothing -->
+                <div class="slider-control-group">
+                  <div class="slider-meta">
+                    <label for="smoothnessSlider" class="slider-label">Smoothness</label>
+                    <span id="smoothnessValText" class="slider-value">1.00x</span>
+                  </div>
+                  <input type="range" id="smoothnessSlider" min="40" max="250" value="100" class="custom-range" />
+                  <span class="slider-hint">Higher fades more slowly after each hit</span>
+                </div>
+              </div>
+
+              <!-- Toggles Row -->
+              <div class="toggle-control-group">
+                <div class="toggle-item">
+                  <div class="toggle-text">
+                    <span class="toggle-title">Flash on drops</span>
+                    <span class="toggle-subtitle">A bright flash when a bass drop lands</span>
+                  </div>
+                  <input type="checkbox" id="dropStrobeToggle" aria-label="Flash on drops" class="custom-toggle" checked />
+                </div>
+
+                <div class="toggle-item">
+                  <div class="toggle-text">
+                    <span class="toggle-title">Glow when idle</span>
+                    <span class="toggle-subtitle">A dim glow while nothing is playing</span>
+                  </div>
+                  <input type="checkbox" id="idleBreatheToggle" aria-label="Glow when idle" class="custom-toggle" />
+                </div>
+
+                <div class="toggle-item">
+                  <div class="toggle-text">
+                    <span class="toggle-title">Reverse Strip Direction</span>
+                    <span class="toggle-subtitle" id="reverseDirectionHint">Left-to-Right</span>
+                  </div>
+                  <input type="checkbox" id="reverseDirectionToggle" aria-label="Reverse Strip Direction" class="custom-toggle" />
+                </div>
+
+                <div class="toggle-item">
+                  <div class="toggle-text">
+                    <label class="toggle-title" for="wledIpInput">WLED IP Address</label>
+                    <span class="toggle-subtitle">Found automatically; set it here if the strip moved</span>
+                  </div>
+                  <form id="wledIpForm" style="display:flex;gap:8px;align-items:center">
+                    <input type="text" id="wledIpInput" class="effects-search-field" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="192.168.1.100" style="width:9.5em" />
+                    <button type="submit" id="wledIpSaveBtn" class="quick-nav-btn" style="width:auto;padding:0 12px">Connect &amp; Save</button>
+                  </form>
+                </div>
+              </div>
+            </article>
+
+          </div>
+        </div>
+
+        <!-- Persistent Quick Dynamics Bar (Sticky Dock across all tabs) -->
+        <div class="persistent-quick-dock" id="persistentQuickDock">
+          <div class="dock-left">
+            <div class="dock-active-info">
+              <span class="dock-pill-tag"></span>
+              <span id="dockActiveMode" class="dock-mode-name">Beat Pulse</span>
+              <span id="dockActivePalette" class="dock-palette-name">Crimson & Rose</span>
+            </div>
+          </div>
+          <div class="dock-center">
+            <!-- One palette picker for every tab: Cinema palettes on Custom Effects, WLED's own on WLED Effects, hidden on Pattern Library -->
+            <label class="dock-slider-item palette-select-wrap" id="dockPaletteItem" for="customPaletteSelect" title="Palette">
+              <span class="dock-label">Palette</span>
+              <span class="palette-select-swatch" id="customPaletteSwatch" aria-hidden="true"></span>
+              <select id="customPaletteSelect" class="wled-palette-dropdown palette-select" aria-label="Color palette"></select>
+            </label>
+            <div class="dock-slider-item" title="Brightness">
+              <span class="dock-label">Bright</span>
+              <input type="range" id="dockBrightnessSlider" aria-label="Brightness" min="0" max="100" value="100" class="custom-range range-mini" />
+              <span id="dockBrightnessVal" class="dock-val">100%</span>
+            </div>
+            <div class="dock-slider-item" title="Sensitivity">
+              <span class="dock-label">Sens</span>
+              <input type="range" id="dockSensitivitySlider" aria-label="Sensitivity" min="50" max="250" value="100" class="custom-range range-mini" />
+              <span id="dockSensitivityVal" class="dock-val">1.0x</span>
+            </div>
+            <div class="dock-slider-item" title="Speed">
+              <span class="dock-label">Speed</span>
+              <input type="range" id="dockSpeedSlider" aria-label="Speed" min="50" max="250" value="100" class="custom-range range-mini" />
+              <span id="dockSpeedVal" class="dock-val">1.0x</span>
+            </div>
+          </div>
+          <div class="dock-right">
+            <button id="toggleDockCollapseBtn" class="dock-collapse-btn" title="Collapse">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+          </div>
+        </div>
+
+      </section>
+
+    </main>
+
+    <!-- App Footer Info -->
+    <footer class="app-footer">
+      <div class="footer-left">
+        <span>LUMINA, listening to system audio with no microphone</span>
+      </div>
+      <div class="footer-right">
+        <code class="ble-code" id="footerTarget"></code>
+      </div>
+    </footer>
+
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

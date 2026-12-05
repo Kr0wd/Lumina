@@ -1,0 +1,31 @@
+{
+  "power_on": true,
+  "mode": "solid",
+  "category": "beat",
+  "effect_id": "ocean",
+  "effect_name": "ocean",
+  "active_palette": "album",
+  "in_tab_palettes": {
+    "beat": "tokyo_midnight",
+    "flowing": "bioluminescent_deep",
+    "ambient": "ember_rose",
+    "patterns": "obsidian_acid",
+    "custom": "golden_hour"
+  },
+  "master_brightness": 40,
+  "speed": 0.5,
+  "sensitivity": 1.0,
+  "solid_rgb": [
+    255,
+    167,
+    87
+  ],
+  "solid_hex": "#FFA757",
+  "cct_kelvin": 2700,
+  "wled_host": "192.168.1.100",
+  "wled_port": 4048,
+  "wled_fx": 101,
+  "wled_fx_name": "Pacifica",
+  "color_order": "grb",
+  "reverse_direction": false
+}

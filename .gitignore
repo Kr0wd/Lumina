@@ -1,0 +1,62 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+.venv/
+ENV/
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# System & IDE
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs & temp
+*.log
+scratch/
+test_*.wav
+release/
+
+# Test and tool caches
+.pytest_cache/
+
+# Local tooling and assistant state
+.superpowers/
+.claude/
+graphify-out/
+
+# Local runtime files
+/settings.json
+/lumina-selftest.json
+
+# Generated binaries and spec backups
+*.exe
+*.spec.bak
+
+# Internal, local-only files
+config.json
+.playwright-mcp/
+*.pdf
+AGENTS.md
+CLAUDE.md
+LUMINA_SYSTEM_AND_EFFECTS_GUIDE.md
